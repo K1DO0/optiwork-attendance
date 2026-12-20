@@ -2,7 +2,7 @@
 // OPTI-WORK SOLUTIONS ATTENDANCE
 // Replace this URL after you deploy code.gs as a Google Apps Script Web App.
 // ===============================
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAZq7-y_rARrMYlWqbpX9BysyKC3P8mgXx5RlYiEYg4vDNQ0vHQwveUXgl8R_xmQJzdQ/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyA1rFPApnKrYDcDFzVLivqvx0Qk7b5QymhRGSjo0_TUF3m0bJF6I4V8V1vZiBn7puR/exec';
 
 const state = {
   agent: JSON.parse(localStorage.getItem('optiwork_agent') || 'null'),
