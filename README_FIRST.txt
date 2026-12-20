@@ -1,41 +1,28 @@
-OPTI-WORK SOLUTIONS ATTENDANCE - READY FILES
+OPTI-WORK SOLUTIONS ATTENDANCE - GITHUB PAGES FILES
 
-FILES TO PASTE/REPLACE IN VS CODE:
-1. index.html
-2. script.js
-3. style.css
-4. manifest.json
-5. service-worker.js
+UPLOAD THESE WEBSITE FILES TO THE ROOT OF YOUR GITHUB PAGES REPOSITORY:
+- index.html
+- script.js
+- style.css
+- manifest.json
+- service-worker.js
+- logo.png
 
-GOOGLE APPS SCRIPT BACKEND:
-1. Open Google Sheets.
-2. Create a blank spreadsheet.
-3. Copy the spreadsheet ID from the URL.
-4. Go to Extensions > Apps Script.
-5. Paste code.gs there.
-6. In code.gs, replace:
-   SPREADSHEET_ID = 'PASTE_YOUR_GOOGLE_SHEET_ID_HERE'
-   ADMIN_PIN = 'CHANGE_THIS_ADMIN_PIN'
-7. Deploy > New deployment > Web app.
-   Execute as: Me
-   Who has access: Anyone
-8. Copy the Web App URL.
-9. In script.js, replace:
-   GOOGLE_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE'
+The script.js file is already configured with the latest Apps Script /exec URL
+provided in this conversation. Do not replace it unless you create another
+Apps Script Web App deployment.
 
-HOW IT WORKS:
-- Agent registers.
-- Agent status becomes Pending.
-- Admin logs in.
-- Admin approves the agent.
-- Agent can login and Check In / Check Out.
-- Admin can Disable fired agents.
-- Disabled agents cannot login or check in/out.
-- Admin can view both website dashboard and Google Sheets.
+GOOGLE APPS SCRIPT BACKEND
+- Keep code.gs inside the Google Apps Script project, not in this public
+  GitHub Pages repository. It contains backend configuration and an admin PIN.
+- In Apps Script, deploy as Web app, Execute as: Me, Who has access: Anyone.
+- After changing code.gs, deploy a new version and use its /exec URL in script.js.
+- The Spreadsheet ID in code.gs should point to the existing attendance sheet.
 
-DEFAULT TIMEZONE:
-America/Chicago (US Central Time)
-
-IMPORTANT SECURITY NOTE:
-Do not upload code.gs to a public GitHub repo because it contains your admin PIN.
-Only upload the website files to GitHub Pages.
+IMPORTANT
+- This package does not include code.gs intentionally, to avoid publishing
+  backend credentials/admin settings in a public repository.
+- If the site still reports a network/CORS error after deployment, the issue is
+  in the browser-to-Apps-Script connection or deployment settings; changing the
+  spreadsheet ID alone will not fix it.
+- Do not create a new spreadsheet; preserve the existing attendance records.

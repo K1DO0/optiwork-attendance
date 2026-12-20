@@ -40,11 +40,27 @@ function requireUrl() {
 async function api(action, data = {}) {
   requireUrl();
 
-  const response = await fetch(GOOGLE_SCRIPT_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ action, ...data })
-  });
+  let response;
+  try {
+    response = await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, ...data })
+    });
+  } catch (err) {
+    console.error('Optiwork API network/CORS error:', err);
+    throw new Error(
+      'Cannot reach the attendance server. Check that the Apps Script Web App is deployed as a new version, access is set to Anyone, and this URL is the latest /exec URL. If those settings are correct, the browser may be blocking the cross-site Apps Script response (CORS).'
+    );
+  }
+
+  if (!response.ok) {
+    throw new Error(`Attendance server returned HTTP ${response.status}. Check the Apps Script deployment.`);
+  }
 
   const text = await response.text();
   let result;
